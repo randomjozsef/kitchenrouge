@@ -1,0 +1,1369 @@
+
+> kitchen-crawl-online@0.18.1 test
+> node --test
+
+TAP version 13
+# Kitchen Crawl stopped safely Error: Injected rendering fault
+#     at Object.get (/home/user/output/kitchen_crawl_online/test/coop.test.cjs:177:247)
+#     at update (evalmachine.<anonymous>:309:32)
+#     at Object.frame (evalmachine.<anonymous>:949:344)
+#     at Object.tick (/home/user/output/kitchen_crawl_online/test/coop.test.cjs:7:5296)
+#     at /home/user/output/kitchen_crawl_online/test/coop.test.cjs:177:336
+#     at getActual (node:assert:609:5)
+#     at Function.doesNotThrow (node:assert:777:32)
+#     at TestContext.<anonymous> (/home/user/output/kitchen_crawl_online/test/coop.test.cjs:177:317)
+#     at Test.runInAsyncScope (node:async_hooks:214:14)
+#     at Test.run (node:internal/test_runner/test:1047:25)
+# Subtest: Room codes, two-player limit, role enforcement, sanitized input, cleanup
+ok 1 - Room codes, two-player limit, role enforcement, sanitized input, cleanup
+  ---
+  duration_ms: 7.735942
+  type: 'test'
+  ...
+# Subtest: Two simulated clients: host/guest synchronization, independent control, shots, pickups, revives and defeat
+ok 2 - Two simulated clients: host/guest synchronization, independent control, shots, pickups, revives and defeat
+  ---
+  duration_ms: 111.47758
+  type: 'test'
+  ...
+# Subtest: Malformed and oversized payload handling; rate limits
+ok 3 - Malformed and oversized payload handling; rate limits
+  ---
+  duration_ms: 0.849661
+  type: 'test'
+  ...
+# Subtest: Full menu navigation, immediate solo start, pause, confirmation and locally persisted settings
+ok 4 - Full menu navigation, immediate solo start, pause, confirmation and locally persisted settings
+  ---
+  duration_ms: 17.791413
+  type: 'test'
+  ...
+# Subtest: Menu validates codes, displays host invite, starts both clients, and cancels waiting rooms
+ok 5 - Menu validates codes, displays host invite, starts both clients, and cancels waiting rooms
+  ---
+  duration_ms: 24.511998
+  type: 'test'
+  ...
+# Subtest: Four character starting kits, damage and movement match the selection sheet
+ok 6 - Four character starting kits, damage and movement match the selection sheet
+  ---
+  duration_ms: 39.636964
+  type: 'test'
+  ...
+# Subtest: Passive abilities: Rook extra healing, Frost slow, Ember low-life damage
+ok 7 - Passive abilities: Rook extra healing, Frost slow, Ember low-life damage
+  ---
+  duration_ms: 31.701508
+  type: 'test'
+  ...
+# Subtest: Active abilities obey cooldown, death and pause; only Hop ignores damage
+ok 8 - Active abilities obey cooldown, death and pause; only Hop ignores damage
+  ---
+  duration_ms: 15.776976
+  type: 'test'
+  ...
+# Subtest: Independent co-op characters, guest projectile stats, abilities, private upgrades and collector-only deal safety
+ok 9 - Independent co-op characters, guest projectile stats, abilities, private upgrades and collector-only deal safety
+  ---
+  duration_ms: 46.082792
+  type: 'test'
+  ...
+# Subtest: Relay allowlists character IDs and only relays guest ability requests
+ok 10 - Relay allowlists character IDs and only relays guest ability requests
+  ---
+  duration_ms: 0.855292
+  type: 'test'
+  ...
+# Subtest: Campaign milestones replace only their fixed-floor bosses and end at floor 12
+ok 11 - Campaign milestones replace only their fixed-floor bosses and end at floor 12
+  ---
+  duration_ms: 21.284182
+  type: 'test'
+  ...
+# Subtest: All four major bosses attack; shapeshifter teleports only after its landing warning
+ok 12 - All four major bosses attack; shapeshifter teleports only after its landing warning
+  ---
+  duration_ms: 14.206417
+  type: 'test'
+  ...
+# Subtest: Hazards are harmless while warning, damage only when active, and clear with the room
+ok 13 - Hazards are harmless while warning, damage only when active, and clear with the room
+  ---
+  duration_ms: 13.040907
+  type: 'test'
+  ...
+# Subtest: Permanent boss marks are courier-specific, immediate, idempotent and survive a reload
+ok 14 - Permanent boss marks are courier-specific, immediate, idempotent and survive a reload
+  ---
+  duration_ms: 22.873627
+  type: 'test'
+  ...
+# Subtest: Co-op marks save to separate browsers for the correct courier, even after a missed clear snapshot
+ok 15 - Co-op marks save to separate browsers for the correct courier, even after a missed clear snapshot
+  ---
+  duration_ms: 37.884255
+  type: 'test'
+  ...
+# Subtest: Blocked completion storage keeps a session mark and reports it accurately
+ok 16 - Blocked completion storage keeps a session mark and reports it accurately
+  ---
+  duration_ms: 4.314832
+  type: 'test'
+  ...
+# Subtest: Brutal healing: no room-clear or next-floor heal; cafe restores only one life
+ok 17 - Brutal healing: no room-clear or next-floor heal; cafe restores only one life
+  ---
+  duration_ms: 14.224024
+  type: 'test'
+  ...
+# Subtest: All nine regular bosses attack and never award a completion mark
+ok 18 - All nine regular bosses attack and never award a completion mark
+  ---
+  duration_ms: 106.733897
+  type: 'test'
+  ...
+# Subtest: Regular pool includes new bosses, preserves milestones, and scales enemy rooms past six
+ok 19 - Regular pool includes new bosses, preserves milestones, and scales enemy rooms past six
+  ---
+  duration_ms: 30.277718
+  type: 'test'
+  ...
+# Subtest: New random boss hazards and state synchronize to the guest
+ok 20 - New random boss hazards and state synchronize to the guest
+  ---
+  duration_ms: 11.803473
+  type: 'test'
+  ...
+# Subtest: Random branching grids stay connected, leave empty cells, and keep bosses reachable without keys
+ok 21 - Random branching grids stay connected, leave empty cells, and keep bosses reachable without keys
+  ---
+  duration_ms: 162.95141
+  type: 'test'
+  ...
+# Subtest: Item rooms are free on floor 1, cost one key from floor 2, and stay unlocked
+ok 22 - Item rooms are free on floor 1, cost one key from floor 2, and stay unlocked
+  ---
+  duration_ms: 22.972472
+  type: 'test'
+  ...
+# Subtest: Chests scatter collectible coins once, require keys only after floor 1, and persist on revisit
+ok 23 - Chests scatter collectible coins once, require keys only after floor 1, and persist on revisit
+  ---
+  duration_ms: 40.048219
+  type: 'test'
+  ...
+# Subtest: Guaranteed floor key and shop purchase add shared keys only once
+ok 24 - Guaranteed floor key and shop purchase add shared keys only once
+  ---
+  duration_ms: 13.240197
+  type: 'test'
+  ...
+# Subtest: Cover blocks bodies, fast projectiles and dashes while leaving door lanes and spawns clear
+ok 25 - Cover blocks bodies, fast projectiles and dashes while leaving door lanes and spawns clear
+  ---
+  duration_ms: 8.04309
+  type: 'test'
+  ...
+# Subtest: Large map snapshots preserve locks, chests, cover and keys within relay payload limit
+ok 26 - Large map snapshots preserve locks, chests, cover and keys within relay payload limit
+  ---
+  duration_ms: 12.767338
+  type: 'test'
+  ...
+# Subtest: Enemy key drops are collectible; cover actually absorbs hostile and piercing player shots
+ok 27 - Enemy key drops are collectible; cover actually absorbs hostile and piercing player shots
+  ---
+  duration_ms: 11.117299
+  type: 'test'
+  ...
+# Subtest: No prestige: old upgrade data is ignored and selecting a courier starts immediately without tokens
+ok 28 - No prestige: old upgrade data is ignored and selecting a courier starts immediately without tokens
+  ---
+  duration_ms: 26.441822
+  type: 'test'
+  ...
+# Subtest: Escape, P, pause button, settings back, and quit confirmation share the normal pause menu
+ok 29 - Escape, P, pause button, settings back, and quit confirmation share the normal pause menu
+  ---
+  duration_ms: 54.542873
+  type: 'test'
+  ...
+# Subtest: Fixed 6x6 floors mix standard and larger rooms with appropriately sized cover
+ok 30 - Fixed 6x6 floors mix standard and larger rooms with appropriately sized cover
+  ---
+  duration_ms: 266.782881
+  type: 'test'
+  ...
+# Subtest: Local cameras follow host and guest independently, clamp to boundaries, and spectate survivors
+ok 31 - Local cameras follow host and guest independently, clamp to boundaries, and spectate survivors
+  ---
+  duration_ms: 19.118272
+  type: 'test'
+  ...
+# Subtest: Co-op pause menu freezes the team, allows guest settings and resumes from either player
+ok 32 - Co-op pause menu freezes the team, allows guest settings and resumes from either player
+  ---
+  duration_ms: 66.891462
+  type: 'test'
+  ...
+# Subtest: Duplicate co-op pause requests are idempotent rather than accidentally resuming
+ok 33 - Duplicate co-op pause requests are idempotent rather than accidentally resuming
+  ---
+  duration_ms: 9.492217
+  type: 'test'
+  ...
+# Subtest: Standard rooms never scroll and camera resets on size changes in both clients
+ok 34 - Standard rooms never scroll and camera resets on size changes in both clients
+  ---
+  duration_ms: 16.723021
+  type: 'test'
+  ...
+# Subtest: Off-screen markers never reveal enemies or bosses
+ok 35 - Off-screen markers never reveal enemies or bosses
+  ---
+  duration_ms: 9.900981
+  type: 'test'
+  ...
+# Subtest: Damage numbers reflect hit damage and player hurt, expire, and obey pause
+ok 36 - Damage numbers reflect hit damage and player hurt, expire, and obey pause
+  ---
+  duration_ms: 13.695179
+  type: 'test'
+  ...
+# Subtest: Guest damage feedback synchronizes and reduced motion keeps labels stationary
+ok 37 - Guest damage feedback synchronizes and reduced motion keeps labels stationary
+  ---
+  duration_ms: 10.460305
+  type: 'test'
+  ...
+# Subtest: Guest predicts immediately before the host receives movement, then reconciles acknowledgments
+ok 38 - Guest predicts immediately before the host receives movement, then reconciles acknowledgments
+  ---
+  duration_ms: 20.666146
+  type: 'test'
+  ...
+# Subtest: Prediction survives 160ms round-trip latency with jitter and converges after releasing movement
+ok 39 - Prediction survives 160ms round-trip latency with jitter and converges after releasing movement
+  ---
+  duration_ms: 262.440155
+  type: 'test'
+  ...
+# Subtest: Prediction and replay respect crates, room changes, pause, death, and stale connections
+ok 40 - Prediction and replay respect crates, room changes, pause, death, and stale connections
+  ---
+  duration_ms: 60.231494
+  type: 'test'
+  ...
+# Subtest: Compact snapshots reduce bytes, retain room loot, and recover missing keyframes
+ok 41 - Compact snapshots reduce bytes, retain room loot, and recover missing keyframes
+  ---
+  duration_ms: 28.376219
+  type: 'test'
+  ...
+# Subtest: Relay bounds command batches, removes invalid movement data, and deduplicates at the host
+ok 42 - Relay bounds command batches, removes invalid movement data, and deduplicates at the host
+  ---
+  duration_ms: 18.896757
+  type: 'test'
+  ...
+# Subtest: Render smoothing never mutates authoritative positions and snaps large teleports
+ok 43 - Render smoothing never mutates authoritative positions and snaps large teleports
+  ---
+  duration_ms: 7.132442
+  type: 'test'
+  ...
+# Subtest: Client transport reports backpressure instead of queueing stale updates indefinitely
+ok 44 - Client transport reports backpressure instead of queueing stale updates indefinitely
+  ---
+  duration_ms: 1.270113
+  type: 'test'
+  ...
+# Subtest: A new hosted run resets command acknowledgments for a newly joining client
+ok 45 - A new hosted run resets command acknowledgments for a newly joining client
+  ---
+  duration_ms: 19.794877
+  type: 'test'
+  ...
+# Subtest: Periodic full snapshots automatically restore a guest that missed the first baseline
+ok 46 - Periodic full snapshots automatically restore a guest that missed the first baseline
+  ---
+  duration_ms: 85.76485
+  type: 'test'
+  ...
+# Subtest: Every recipe and deal modifies only its collector, including healing and max lives
+ok 47 - Every recipe and deal modifies only its collector, including healing and max lives
+  ---
+  duration_ms: 244.629112
+  type: 'test'
+  ...
+# Subtest: Host and guest projectile modifiers are independent and frozen when fired
+ok 48 - Host and guest projectile modifiers are independent and frozen when fired
+  ---
+  duration_ms: 17.201095
+  type: 'test'
+  ...
+# Subtest: Guest purchases spend shared coins but grant personal recipes, meals and max-life costs
+ok 49 - Guest purchases spend shared coins but grant personal recipes, meals and max-life costs
+  ---
+  duration_ms: 20.009799
+  type: 'test'
+  ...
+# Subtest: Recipe uniqueness is shared and new runs clear both inventories without clearing marks
+ok 50 - Recipe uniqueness is shared and new runs clear both inventories without clearing marks
+  ---
+  duration_ms: 16.760487
+  type: 'test'
+  ...
+# Subtest: Economy starts poor, rewards fewer coins, and prices scale with rarity
+ok 51 - Economy starts poor, rewards fewer coins, and prices scale with rarity
+  ---
+  duration_ms: 20.084363
+  type: 'test'
+  ...
+# Subtest: Exactly twenty new items have usable effects, personal ownership and rarity metadata
+ok 52 - Exactly twenty new items have usable effects, personal ownership and rarity metadata
+  ---
+  duration_ms: 27.105452
+  type: 'test'
+  ...
+# Subtest: Rarity-weighted offers sample without duplicates and rare items are actually scarce
+ok 53 - Rarity-weighted offers sample without duplicates and rare items are actually scarce
+  ---
+  duration_ms: 113.724104
+  type: 'test'
+  ...
+# Subtest: Homing turns gradually toward visible targets and respects cover
+ok 54 - Homing turns gradually toward visible targets and respects cover
+  ---
+  duration_ms: 14.811912
+  type: 'test'
+  ...
+# Subtest: Explosions, chains and timed sticky charges deal bounded secondary damage without hurting players
+ok 55 - Explosions, chains and timed sticky charges deal bounded secondary damage without hurting players
+  ---
+  duration_ms: 42.274105
+  type: 'test'
+  ...
+# Subtest: Poison, splitting, execution and critical shots have real combat effects
+ok 56 - Poison, splitting, execution and critical shots have real combat effects
+  ---
+  duration_ms: 15.896013
+  type: 'test'
+  ...
+# Subtest: Foil shield blocks one hit, recharges per encounter and is not retained next run
+ok 57 - Foil shield blocks one hit, recharges per encounter and is not retained next run
+  ---
+  duration_ms: 26.02197
+  type: 'test'
+  ...
+# Subtest: Vampiric kills heal only projectile owner even with identical co-op characters
+ok 58 - Vampiric kills heal only projectile owner even with identical co-op characters
+  ---
+  duration_ms: 21.803832
+  type: 'test'
+  ...
+# Subtest: All rare effects render and synchronize through full and compact co-op snapshots
+ok 59 - All rare effects render and synchronize through full and compact co-op snapshots
+  ---
+  duration_ms: 91.796167
+  type: 'test'
+  ...
+# Subtest: Utility and directional new recipes change projectile geometry and stats
+ok 60 - Utility and directional new recipes change projectile geometry and stats
+  ---
+  duration_ms: 10.430427
+  type: 'test'
+  ...
+# Subtest: Knockback moves regular enemies but not bosses; sticky charge cap is bounded
+ok 61 - Knockback moves regular enemies but not bosses; sticky charge cap is bounded
+  ---
+  duration_ms: 8.873932
+  type: 'test'
+  ...
+# Subtest: Eight couriers include all four new starting kits and distinct portraits
+ok 62 - Eight couriers include all four new starting kits and distinct portraits
+  ---
+  duration_ms: 27.124637
+  type: 'test'
+  ...
+# Subtest: Bastion braces for one second, respects cooldown and keeps knockback personal
+ok 63 - Bastion braces for one second, respects cooldown and keeps knockback personal
+  ---
+  duration_ms: 41.123656
+  type: 'test'
+  ...
+# Subtest: Vex decoy attracts aim, expires with time, freezes on pause and clears at doors
+ok 64 - Vex decoy attracts aim, expires with time, freezes on pause and clears at doors
+  ---
+  duration_ms: 24.508285
+  type: 'test'
+  ...
+# Subtest: Fuse has explosive fourth volleys and a safe, cover-aware active blast
+ok 65 - Fuse has explosive fourth volleys and a safe, cover-aware active blast
+  ---
+  duration_ms: 9.027152
+  type: 'test'
+  ...
+# Subtest: Sage heals once per floor, cannot revive, and does not consume full-health provisions
+ok 66 - Sage heals once per floor, cannot revive, and does not consume full-health provisions
+  ---
+  duration_ms: 23.283928
+  type: 'test'
+  ...
+# Subtest: All four new IDs pass the relay and keep guest abilities host-authoritative
+ok 67 - All four new IDs pass the relay and keep guest abilities host-authoritative
+  ---
+  duration_ms: 92.679941
+  type: 'test'
+  ...
+# Subtest: New couriers get isolated permanent marks while old saved marks survive migration
+ok 68 - New couriers get isolated permanent marks while old saved marks survive migration
+  ---
+  duration_ms: 3.633286
+  type: 'test'
+  ...
+# Subtest: Ten expansion items are independently owned, unique per shared run, and synchronized
+ok 69 - Ten expansion items are independently owned, unique per shared run, and synchronized
+  ---
+  duration_ms: 17.973662
+  type: 'test'
+  ...
+# Subtest: Return receipt turns a fry toward its owner; bleeding deals finite refreshing damage
+ok 70 - Return receipt turns a fry toward its owner; bleeding deals finite refreshing damage
+  ---
+  duration_ms: 8.2771
+  type: 'test'
+  ...
+# Subtest: Overtime stamp combines with Fuse and thermal sauce benefits already chilled enemies
+ok 71 - Overtime stamp combines with Fuse and thermal sauce benefits already chilled enemies
+  ---
+  duration_ms: 9.386113
+  type: 'test'
+  ...
+# Subtest: Poisoned kills detonate once; capacitor arcs only after eight primary hits
+ok 72 - Poisoned kills detonate once; capacitor arcs only after eight primary hits
+  ---
+  duration_ms: 8.787611
+  type: 'test'
+  ...
+# Subtest: Emergency ration prevents one fatal hit and thorns retaliate only on damage
+ok 73 - Emergency ration prevents one fatal hit and thorns retaliate only on damage
+  ---
+  duration_ms: 10.187313
+  type: 'test'
+  ...
+# Subtest: Magnet attracts resources without creating money and drones only attack during combat
+ok 74 - Magnet attracts resources without creating money and drones only attack during combat
+  ---
+  duration_ms: 9.44653
+  type: 'test'
+  ...
+# Subtest: Vex innate critical chance stacks with Lucky sesame without changing other players
+ok 75 - Vex innate critical chance stacks with Lucky sesame without changing other players
+  ---
+  duration_ms: 7.447338
+  type: 'test'
+  ...
+# Subtest: New courier and item state survives compact snapshots, pauses and resets
+ok 76 - New courier and item state survives compact snapshots, pauses and resets
+  ---
+  duration_ms: 63.659312
+  type: 'test'
+  ...
+# Subtest: Viewport fitting preserves aspect ratio within portrait, landscape and tiny containers
+ok 77 - Viewport fitting preserves aspect ratio within portrait, landscape and tiny containers
+  ---
+  duration_ms: 6.562687
+  type: 'test'
+  ...
+# Subtest: Inventory pauses solo play, paginates recipes and returns to the session menu
+ok 78 - Inventory pauses solo play, paginates recipes and returns to the session menu
+  ---
+  duration_ms: 11.251022
+  type: 'test'
+  ...
+# Subtest: Guest inventory waits for host-authoritative pause and survives later snapshots
+ok 79 - Guest inventory waits for host-authoritative pause and survives later snapshots
+  ---
+  duration_ms: 23.541169
+  type: 'test'
+  ...
+# Subtest: Timed route unlocks only for a floor-9 clear before 25:00 and stays open afterward
+ok 80 - Timed route unlocks only for a floor-9 clear before 25:00 and stays open afterward
+  ---
+  duration_ms: 39.595154
+  type: 'test'
+  ...
+# Subtest: Active timer freezes while paused; timed boss guarantees rift and can continue to floor 10
+ok 81 - Active timer freezes while paused; timed boss guarantees rift and can continue to floor 10
+  ---
+  duration_ms: 59.439611
+  type: 'test'
+  ...
+# Subtest: Floor-12 chance boundary is 25 percent and cleared rooms do not reroll
+ok 82 - Floor-12 chance boundary is 25 percent and cleared rooms do not reroll
+  ---
+  duration_ms: 11.681036
+  type: 'test'
+  ...
+# Subtest: Rift can be declined, and the optional final route ends successfully with its own mark
+ok 83 - Rift can be declined, and the optional final route ends successfully with its own mark
+  ---
+  duration_ms: 30.543079
+  type: 'test'
+  ...
+# Subtest: Optional bosses have distinct attacks, enraged phases and warned teleport landings
+ok 84 - Optional bosses have distinct attacks, enraged phases and warned teleport landings
+  ---
+  duration_ms: 20.250559
+  type: 'test'
+  ...
+# Subtest: Returning special enemies retain their three distinct attacks
+ok 85 - Returning special enemies retain their three distinct attacks
+  ---
+  duration_ms: 10.746365
+  type: 'test'
+  ...
+# Subtest: Co-op guest can activate timed and rift gates; host synchronizes arenas and private completion marks
+ok 86 - Co-op guest can activate timed and rift gates; host synchronizes arenas and private completion marks
+  ---
+  duration_ms: 287.124806
+  type: 'test'
+  ...
+# Subtest: New model drawing paths execute for props, enemies and both optional bosses
+ok 87 - New model drawing paths execute for props, enemies and both optional bosses
+  ---
+  duration_ms: 6.570512
+  type: 'test'
+  ...
+# Subtest: Six new synergy items have unique IDs, personal ownership, metadata and shop prices
+ok 88 - Six new synergy items have unique IDs, personal ownership, metadata and shop prices
+  ---
+  duration_ms: 16.820515
+  type: 'test'
+  ...
+# Subtest: Steam slows alone and combines with burning fries using a per-courier cooldown
+ok 89 - Steam slows alone and combines with burning fries using a per-courier cooldown
+  ---
+  duration_ms: 9.711071
+  type: 'test'
+  ...
+# Subtest: Steam pulses respect cover and cannot hurt players
+ok 90 - Steam pulses respect cover and cannot hurt players
+  ---
+  duration_ms: 10.396566
+  type: 'test'
+  ...
+# Subtest: Brine battery has four-hit charge, poison bonus and independent Static salt arcs
+ok 91 - Brine battery has four-hit charge, poison bonus and independent Static salt arcs
+  ---
+  duration_ms: 23.881842
+  type: 'test'
+  ...
+# Subtest: Glaze relay carries statuses through explosions and arcs without recursive procs
+ok 92 - Glaze relay carries statuses through explosions and arcs without recursive procs
+  ---
+  duration_ms: 8.33831
+  type: 'test'
+  ...
+# Subtest: Ordinary secondary hits do not acquire relay effects without the item
+ok 93 - Ordinary secondary hits do not acquire relay effects without the item
+  ---
+  duration_ms: 7.664011
+  type: 'test'
+  ...
+# Subtest: Wallflower adds bounce damage; Rubber fries adds exactly one extra bounce
+ok 94 - Wallflower adds bounce damage; Rubber fries adds exactly one extra bounce
+  ---
+  duration_ms: 14.067152
+  type: 'test'
+  ...
+# Subtest: Prism triggers on fifth volley, inherits homing and piercing, and never recursively splits
+ok 95 - Prism triggers on fifth volley, inherits homing and piercing, and never recursively splits
+  ---
+  duration_ms: 8.034925
+  type: 'test'
+  ...
+# Subtest: Marinade stacks add exact damage, accelerate with poison and expire
+ok 96 - Marinade stacks add exact damage, accelerate with poison and expire
+  ---
+  duration_ms: 7.329764
+  type: 'test'
+  ...
+# Subtest: Marinade stacks and charge counters are isolated between co-op couriers
+ok 97 - Marinade stacks and charge counters are isolated between co-op couriers
+  ---
+  duration_ms: 17.977089
+  type: 'test'
+  ...
+# Subtest: Synergy shots, statuses and visuals survive snapshots with bounded projectile count
+ok 98 - Synergy shots, statuses and visuals survive snapshots with bounded projectile count
+  ---
+  duration_ms: 14.204118
+  type: 'test'
+  ...
+# Subtest: Inventory lists equipped synergies and new icons and effect drawing paths execute
+ok 99 - Inventory lists equipped synergies and new icons and effect drawing paths execute
+  ---
+  duration_ms: 9.253367
+  type: 'test'
+  ...
+# Subtest: Ricochet lifetime enforces one bounce or two with Rubber fries in actual updates
+ok 100 - Ricochet lifetime enforces one bounce or two with Rubber fries in actual updates
+  ---
+  duration_ms: 15.232386
+  type: 'test'
+  ...
+# Subtest: Prism and relay never turn secondary hits into new explosions, charges or arcs
+ok 101 - Prism and relay never turn secondary hits into new explosions, charges or arcs
+  ---
+  duration_ms: 18.706588
+  type: 'test'
+  ...
+# Subtest: All three expansion bosses enter the regular deck and have distinct readable specials
+ok 102 - All three expansion bosses enter the regular deck and have distinct readable specials
+  ---
+  duration_ms: 39.830487
+  type: 'test'
+  ...
+# Subtest: Every old boss gains a signature non-circular special without changing milestone ownership
+ok 103 - Every old boss gains a signature non-circular special without changing milestone ownership
+  ---
+  duration_ms: 125.400985
+  type: 'test'
+  ...
+# Subtest: Finite lanes honor their angle, end caps, and round player hitbox
+ok 104 - Finite lanes honor their angle, end caps, and round player hitbox
+  ---
+  duration_ms: 13.063576
+  type: 'test'
+  ...
+# Subtest: Cone collision matches the triangle rather than a circular or rectangular approximation
+ok 105 - Cone collision matches the triangle rather than a circular or rectangular approximation
+  ---
+  duration_ms: 6.407922
+  type: 'test'
+  ...
+# Subtest: New geometry warnings do no damage until active, hit once through invulnerability, and expire
+ok 106 - New geometry warnings do no damage until active, hit once through invulnerability, and expire
+  ---
+  duration_ms: 8.0195
+  type: 'test'
+  ...
+# Subtest: New boss hazard aim is locked through movement and stays frozen when paused
+ok 107 - New boss hazard aim is locked through movement and stays frozen when paused
+  ---
+  duration_ms: 14.753194
+  type: 'test'
+  ...
+# Subtest: Boss shape and projectile skins synchronize, and an active lane can hit the guest independently
+ok 108 - Boss shape and projectile skins synchronize, and an active lane can hit the guest independently
+  ---
+  duration_ms: 17.314001
+  type: 'test'
+  ...
+# Subtest: Boss effect render paths cover every style, both phases and reduced motion without mutating hazards
+ok 109 - Boss effect render paths cover every style, both phases and reduced motion without mutating hazards
+  ---
+  duration_ms: 15.461646
+  type: 'test'
+  ...
+# Subtest: All new boss and enhancement emission respects the hazard and projectile ceilings
+ok 110 - All new boss and enhancement emission respects the hazard and projectile ceilings
+  ---
+  duration_ms: 32.318581
+  type: 'test'
+  ...
+# Subtest: Campaign draws remain non-repeating with twelve regular families and preserve all fixed milestones
+ok 111 - Campaign draws remain non-repeating with twelve regular families and preserve all fixed milestones
+  ---
+  duration_ms: 212.728488
+  type: 'test'
+  ...
+# Subtest: Outdated protocol clients refuse boss geometry snapshots without replacing their world
+ok 112 - Outdated protocol clients refuse boss geometry snapshots without replacing their world
+  ---
+  duration_ms: 15.759661
+  type: 'test'
+  ...
+# Subtest: First launch starts with Rook only, locked couriers show challenges and cannot start
+ok 113 - First launch starts with Rook only, locked couriers show challenges and cannot start
+  ---
+  duration_ms: 7.517203
+  type: 'test'
+  ...
+# Subtest: Solo boss challenges unlock immediately, persist, and do not duplicate on quitting or reloading
+ok 114 - Solo boss challenges unlock immediately, persist, and do not duplicate on quitting or reloading
+  ---
+  duration_ms: 29.924833
+  type: 'test'
+  ...
+# Subtest: All cumulative challenges cross thresholds once and malformed storage stays safe
+ok 115 - All cumulative challenges cross thresholds once and malformed storage stays safe
+  ---
+  duration_ms: 10.184251
+  type: 'test'
+  ...
+# Subtest: Co-op unlock credit belongs to each browser and survives missed snapshots without host credit leakage
+ok 116 - Co-op unlock credit belongs to each browser and survives missed snapshots without host credit leakage
+  ---
+  duration_ms: 80.767671
+  type: 'test'
+  ...
+# Subtest: Cafe credit requires injury and an unused cafe; recipes credit only their collector
+ok 117 - Cafe credit requires injury and an unused cafe; recipes credit only their collector
+  ---
+  duration_ms: 9.682811
+  type: 'test'
+  ...
+# Subtest: All eight floor biomes preserve open cross lanes, spawns and reachable cover surroundings
+ok 118 - All eight floor biomes preserve open cross lanes, spawns and reachable cover surroundings
+  ---
+  duration_ms: 181.873453
+  type: 'test'
+  ...
+# Subtest: Floor appearance and themed obstacle metadata survive full and compact snapshots
+ok 119 - Floor appearance and themed obstacle metadata survive full and compact snapshots
+  ---
+  duration_ms: 21.793811
+  type: 'test'
+  ...
+# Subtest: Ordinary and legacy unskinned enemy bullets render without an out-of-scope circle helper
+ok 120 - Ordinary and legacy unskinned enemy bullets render without an out-of-scope circle helper
+  ---
+  duration_ms: 6.803628
+  type: 'test'
+  ...
+# Subtest: Ordinary ranged enemy attacks do not terminate solo or co-op animation frames
+ok 121 - Ordinary ranged enemy attacks do not terminate solo or co-op animation frames
+  ---
+  duration_ms: 46.027882
+  type: 'test'
+  ...
+# Subtest: Risk rooms remain optional leaves, hidden pantries stay off-map, and boss paths never require a contract
+ok 122 - Risk rooms remain optional leaves, hidden pantries stay off-map, and boss paths never require a contract
+  ---
+  duration_ms: 238.649714
+  type: 'test'
+  ...
+# Subtest: Contracts start only on acceptance, seal exits, award one premium choice once, and cannot restart
+ok 123 - Contracts start only on acceptance, seal exits, award one premium choice once, and cannot restart
+  ---
+  duration_ms: 21.465412
+  type: 'test'
+  ...
+# Subtest: Contract modifiers apply to their own encounters and crossfire is capped
+ok 124 - Contract modifiers apply to their own encounters and crossfire is capped
+  ---
+  duration_ms: 14.838648
+  type: 'test'
+  ...
+# Subtest: Guest requests are relayed, room-bound, single-use and host-authoritative
+ok 125 - Guest requests are relayed, room-bound, single-use and host-authoritative
+  ---
+  duration_ms: 33.726757
+  type: 'test'
+  ...
+# Subtest: Three direct shots break a cracked wall, reveal a reciprocal door, and pantry rewards do not repeat
+ok 126 - Three direct shots break a cracked wall, reveal a reciprocal door, and pantry rewards do not repeat
+  ---
+  duration_ms: 10.517253
+  type: 'test'
+  ...
+# Subtest: Secrets, cracked-wall damage and terrain state synchronize in compact and full snapshots
+ok 127 - Secrets, cracked-wall damage and terrain state synchronize in compact and full snapshots
+  ---
+  duration_ms: 33.241128
+  type: 'test'
+  ...
+# Subtest: Terrain pushes are localized, ice coasts, steam warns before damage and stays safe after room clears
+ok 128 - Terrain pushes are localized, ice coasts, steam warns before damage and stays safe after room clears
+  ---
+  duration_ms: 9.718832
+  type: 'test'
+  ...
+# Subtest: Recipe book reveals only discoveries, paginates, and persists combinations and recipes across reloads
+ok 129 - Recipe book reveals only discoveries, paginates, and persists combinations and recipes across reloads
+  ---
+  duration_ms: 20.861313
+  type: 'test'
+  ...
+# Subtest: Mastery grants cosmetic gold trim after three bosses, persists, and changes no combat stats
+ok 130 - Mastery grants cosmetic gold trim after three bosses, persists, and changes no combat stats
+  ---
+  duration_ms: 33.884248
+  type: 'test'
+  ...
+# Subtest: Each co-op browser records only its own discoveries, damage and courier mastery; guest outfit is synchronized
+ok 131 - Each co-op browser records only its own discoveries, damage and courier mastery; guest outfit is synchronized
+  ---
+  duration_ms: 79.178918
+  type: 'test'
+  ...
+# Subtest: Results count actual damage without overkill and show newly unlocked couriers on defeat and victory
+ok 132 - Results count actual damage without overkill and show newly unlocked couriers on defeat and victory
+  ---
+  duration_ms: 10.670307
+  type: 'test'
+  ...
+# Subtest: Unexpected frame errors show a report, pause safely, preserve saves and recover to a usable menu
+ok 133 - Unexpected frame errors show a report, pause safely, preserve saves and recover to a usable menu
+  ---
+  duration_ms: 18.740693
+  type: 'test'
+  ...
+# Subtest: Long combat rendering covers all 18 boss patterns, terrain biomes and contract variants without a latched error
+ok 134 - Long combat rendering covers all 18 boss patterns, terrain biomes and contract variants without a latched error
+  ---
+  duration_ms: 5406.512935
+  type: 'test'
+  ...
+# Subtest: Curses are explicit, optional, single choice per floor, and collector-only with visible tradeoffs
+ok 135 - Curses are explicit, optional, single choice per floor, and collector-only with visible tradeoffs
+  ---
+  duration_ms: 40.631019
+  type: 'test'
+  ...
+# Subtest: Each cursed recipe affects shots and stats exactly as described without changing the other player
+ok 136 - Each cursed recipe affects shots and stats exactly as described without changing the other player
+  ---
+  duration_ms: 44.388755
+  type: 'test'
+  ...
+# Subtest: Food truck exchanges one unique recipe, preserves coins and collection history, and cannot be replayed
+ok 137 - Food truck exchanges one unique recipe, preserves coins and collection history, and cannot be replayed
+  ---
+  duration_ms: 12.402606
+  type: 'test'
+  ...
+# Subtest: Guest food-truck requests are sanitized, room-bound, personal, and synchronize through snapshots
+ok 138 - Guest food-truck requests are sanitized, room-bound, personal, and synchronize through snapshots
+  ---
+  duration_ms: 37.208515
+  type: 'test'
+  ...
+# Subtest: Result icons group collected stacks, disclose details on tap, preserve guest privacy and appear for both outcomes
+ok 139 - Result icons group collected stacks, disclose details on tap, preserve guest privacy and appear for both outcomes
+  ---
+  duration_ms: 47.624094
+  type: 'test'
+  ...
+# Subtest: All cursed effects and market state survive extended combat and bounded network snapshots
+ok 140 - All cursed effects and market state survive extended combat and bounded network snapshots
+  ---
+  duration_ms: 928.115408
+  type: 'test'
+  ...
+# Subtest: Recipe trade reversals remove just the selected effect and reject unsupported exchanges
+ok 141 - Recipe trade reversals remove just the selected effect and reject unsupported exchanges
+  ---
+  duration_ms: 82.809047
+  type: 'test'
+  ...
+# Subtest: Recap export fails gracefully without browser canvas encoding and curses remain readable in inventory
+ok 142 - Recap export fails gracefully without browser canvas encoding and curses remain readable in inventory
+  ---
+  duration_ms: 8.710049
+  type: 'test'
+  ...
+# Subtest: Vector coin and key pickups render in solo and co-op without changing collection rules
+ok 143 - Vector coin and key pickups render in solo and co-op without changing collection rules
+  ---
+  duration_ms: 23.123031
+  type: 'test'
+  ...
+# Subtest: Contract board review never starts combat until explicit confirmation, and cancel keeps exits open
+ok 144 - Contract board review never starts combat until explicit confirmation, and cancel keeps exits open
+  ---
+  duration_ms: 13.020601
+  type: 'test'
+  ...
+# Subtest: Contract acceptance requires a living nearby courier and review cannot survive a room transition
+ok 145 - Contract acceptance requires a living nearby courier and review cannot survive a room transition
+  ---
+  duration_ms: 10.466192
+  type: 'test'
+  ...
+# Subtest: Guest contract confirmation validates host-side position, ignores stale requests, and closes other reviews
+ok 146 - Guest contract confirmation validates host-side position, ignores stale requests, and closes other reviews
+  ---
+  duration_ms: 32.303507
+  type: 'test'
+  ...
+# Subtest: Terrain is assigned to just one combat room per floor and never to shops, contracts or safe rooms
+ok 147 - Terrain is assigned to just one combat room per floor and never to shops, contracts or safe rooms
+  ---
+  duration_ms: 95.395257
+  type: 'test'
+  ...
+# Subtest: Conveyor movement and rendering do not leak into later rooms, including co-op compact snapshots
+ok 148 - Conveyor movement and rendering do not leak into later rooms, including co-op compact snapshots
+  ---
+  duration_ms: 79.460707
+  type: 'test'
+  ...
+# Subtest: All eight floor designs have unique deterministic geometry and balanced drawing state
+ok 149 - All eight floor designs have unique deterministic geometry and balanced drawing state
+  ---
+  duration_ms: 23.356666
+  type: 'test'
+  ...
+# Subtest: Biome art cannot mutate room terrain, obstacle collision, pickups or combat state
+ok 150 - Biome art cannot mutate room terrain, obstacle collision, pickups or combat state
+  ---
+  duration_ms: 116.730061
+  type: 'test'
+  ...
+# Subtest: Large-room biome art renders for both clients and reduced motion without changing the terrain frequency
+ok 151 - Large-room biome art renders for both clients and reduced motion without changing the terrain frequency
+  ---
+  duration_ms: 109.808052
+  type: 'test'
+  ...
+# Subtest: Twenty named food types are reachable; each biome supplies only its own specialists
+ok 152 - Twenty named food types are reachable; each biome supplies only its own specialists
+  ---
+  duration_ms: 38.091289
+  type: 'test'
+  ...
+# Subtest: New food enemies render all fourteen designs with balanced drawing state
+ok 153 - New food enemies render all fourteen designs with balanced drawing state
+  ---
+  duration_ms: 4.05296
+  type: 'test'
+  ...
+# Subtest: Bruisers lock a charge direction and wait for their warning before dashing
+ok 154 - Bruisers lock a charge direction and wait for their warning before dashing
+  ---
+  duration_ms: 6.910034
+  type: 'test'
+  ...
+# Subtest: Every new food role attacks, obeys caps and runs extended combat without crashes
+ok 155 - Every new food role attacks, obeys caps and runs extended combat without crashes
+  ---
+  duration_ms: 1105.515233
+  type: 'test'
+  ...
+# Subtest: Boss pressure accelerates cooldowns without consuming warning time and adds locked low-life lanes
+ok 156 - Boss pressure accelerates cooldowns without consuming warning time and adds locked low-life lanes
+  ---
+  duration_ms: 8.180068
+  type: 'test'
+  ...
+# Subtest: New enemy identities and charge windups survive full and compact host-authoritative snapshots
+ok 157 - New enemy identities and charge windups survive full and compact host-authoritative snapshots
+  ---
+  duration_ms: 26.767716
+  type: 'test'
+  ...
+# Subtest: Solo autosaves a valid safe start; Continue restores a build, resources, maps and clock after reload
+ok 158 - Solo autosaves a valid safe start; Continue restores a build, resources, maps and clock after reload
+  ---
+  duration_ms: 29.368618
+  type: 'test'
+  ...
+# Subtest: Combat saving is refused and does not replace the preceding safe checkpoint
+ok 159 - Combat saving is refused and does not replace the preceding safe checkpoint
+  ---
+  duration_ms: 12.023224
+  type: 'test'
+  ...
+# Subtest: Clearing combat creates a new checkpoint with doors open and no live hazards or projectiles
+ok 160 - Clearing combat creates a new checkpoint with doors open and no live hazards or projectiles
+  ---
+  duration_ms: 9.301118
+  type: 'test'
+  ...
+# Subtest: Saved loot regains canonical recipe behavior and cannot be claimed twice after resume
+ok 161 - Saved loot regains canonical recipe behavior and cannot be claimed twice after resume
+  ---
+  duration_ms: 18.154971
+  type: 'test'
+  ...
+# Subtest: Repeated Continue does not award mastery, unlock counters or foe defeats again
+ok 162 - Repeated Continue does not award mastery, unlock counters or foe defeats again
+  ---
+  duration_ms: 29.770186
+  type: 'test'
+  ...
+# Subtest: Save & quit keeps the checkpoint; a finished or defeated solo run clears it
+ok 163 - Save & quit keeps the checkpoint; a finished or defeated solo run clears it
+  ---
+  duration_ms: 8.74719
+  type: 'test'
+  ...
+# Subtest: Corrupt, incompatible and structurally invalid checkpoints are rejected without harming progression
+ok 164 - Corrupt, incompatible and structurally invalid checkpoints are rejected without harming progression
+  ---
+  duration_ms: 31.759783
+  type: 'test'
+  ...
+# Subtest: Storage write failure is reported instead of claiming a successful checkpoint
+ok 165 - Storage write failure is reported instead of claiming a successful checkpoint
+  ---
+  duration_ms: 7.115817
+  type: 'test'
+  ...
+# Subtest: Co-op cannot create or load solo checkpoints and preserves an existing solo save
+ok 166 - Co-op cannot create or load solo checkpoints and preserves an existing solo save
+  ---
+  duration_ms: 13.903749
+  type: 'test'
+  ...
+# Subtest: Discovery book hides unknown names, reveals real encounters and persists team defeat counts
+ok 167 - Discovery book hides unknown names, reveals real encounters and persists team defeat counts
+  ---
+  duration_ms: 11.333648
+  type: 'test'
+  ...
+# Subtest: Boss encounters unlock boss practice before victory and co-op browsers record matching team defeats
+ok 168 - Boss encounters unlock boss practice before victory and co-op browsers record matching team defeats
+  ---
+  duration_ms: 45.973575
+  type: 'test'
+  ...
+# Subtest: Practice is locked until discovered, renders the chosen enemy and leaves all browser progression and checkpoints untouched
+ok 169 - Practice is locked until discovered, renders the chosen enemy and leaves all browser progression and checkpoints untouched
+  ---
+  duration_ms: 68.119889
+  type: 'test'
+  ...
+# Subtest: Boss practice works for every discovered boss, including optional large arenas, without awards
+ok 170 - Boss practice works for every discovered boss, including optional large arenas, without awards
+  ---
+  duration_ms: 405.715997
+  type: 'test'
+  ...
+# Subtest: Macaron shield protects nearby allies, never itself, expires during its dark pulse, and respects cover
+ok 171 - Macaron shield protects nearby allies, never itself, expires during its dark pulse, and respects cover
+  ---
+  duration_ms: 8.61451
+  type: 'test'
+  ...
+# Subtest: Noodle snares warn first, slow without damage, and expire after leaving their zone
+ok 172 - Noodle snares warn first, slow without damage, and expire after leaving their zone
+  ---
+  duration_ms: 6.906794
+  type: 'test'
+  ...
+# Subtest: Popcorn pouncer warns, hops only after lock, and does not retarget toward a new direction
+ok 173 - Popcorn pouncer warns, hops only after lock, and does not retarget toward a new direction
+  ---
+  duration_ms: 6.630454
+  type: 'test'
+  ...
+# Subtest: Elites award their bonus once and reserve a premium recipe choice until room clear
+ok 174 - Elites award their bonus once and reserve a premium recipe choice until room clear
+  ---
+  duration_ms: 9.845002
+  type: 'test'
+  ...
+# Subtest: All boss phase transformations produce warned, bounded geometry and readable rendering
+ok 175 - All boss phase transformations produce warned, bounded geometry and readable rendering
+  ---
+  duration_ms: 66.379311
+  type: 'test'
+  ...
+# Subtest: Damage attribution appears in defeat results and respects invulnerability and shields
+ok 176 - Damage attribution appears in defeat results and respects invulnerability and shields
+  ---
+  duration_ms: 16.854987
+  type: 'test'
+  ...
+# Subtest: Checkpoint validation covers safe rooms on all twelve floors and optional final-boss arenas
+ok 177 - Checkpoint validation covers safe rooms on all twelve floors and optional final-boss arenas
+  ---
+  duration_ms: 113.253864
+  type: 'test'
+  ...
+# Subtest: Checkpoint positions at an exit are normalized without moving the live player
+ok 178 - Checkpoint positions at an exit are normalized without moving the live player
+  ---
+  duration_ms: 9.408227
+  type: 'test'
+  ...
+# Subtest: Starting co-op preserves the existing solo checkpoint and Continue restores it after disconnecting
+ok 179 - Starting co-op preserves the existing solo checkpoint and Continue restores it after disconnecting
+  ---
+  duration_ms: 44.167871
+  type: 'test'
+  ...
+# Subtest: New solo start is explicitly labeled as replacing the previous checkpoint
+ok 180 - New solo start is explicitly labeled as replacing the previous checkpoint
+  ---
+  duration_ms: 10.447158
+  type: 'test'
+  ...
+# Subtest: Midnight HUD tracks local health, low life and combat state without changing the original numeric health binding
+ok 181 - Midnight HUD tracks local health, low life and combat state without changing the original numeric health binding
+  ---
+  duration_ms: 11.435028
+  type: 'test'
+  ...
+# Subtest: Co-op HUD puts the viewer first and displays the other courier separately
+ok 182 - Co-op HUD puts the viewer first and displays the other courier separately
+  ---
+  duration_ms: 36.180815
+  type: 'test'
+  ...
+# Subtest: Ability HUD distinguishes passive, ready, recharging and paused without overriding cooldown rules
+ok 183 - Ability HUD distinguishes passive, ready, recharging and paused without overriding cooldown rules
+  ---
+  duration_ms: 25.38489
+  type: 'test'
+  ...
+# Subtest: New checkpoints use the ending-progression save format
+ok 184 - New checkpoints use the ending-progression save format
+  ---
+  duration_ms: 7.315748
+  type: 'test'
+  ...
+# Subtest: First campaign ends immediately at Boiler Heart, awards Ending 1, unlocks Frost and opens floor 6 only next run
+ok 185 - First campaign ends immediately at Boiler Heart, awards Ending 1, unlocks Frost and opens floor 6 only next run
+  ---
+  duration_ms: 22.113378
+  type: 'test'
+  ...
+# Subtest: Four ordered finales open successively deeper runs; early milestone bosses never end later campaigns
+ok 186 - Four ordered finales open successively deeper runs; early milestone bosses never end later campaigns
+  ---
+  duration_ms: 54.687836
+  type: 'test'
+  ...
+# Subtest: Campaign progression does not reset on defeat and cannot descend out of a non-portal room
+ok 187 - Campaign progression does not reset on defeat and cannot descend out of a non-portal room
+  ---
+  duration_ms: 16.172404
+  type: 'test'
+  ...
+# Subtest: Legacy character unlocks, old boss marks and checkpoints cannot bypass the requested relock
+ok 188 - Legacy character unlocks, old boss marks and checkpoints cannot bypass the requested relock
+  ---
+  duration_ms: 6.708179
+  type: 'test'
+  ...
+# Subtest: New campaign checkpoint resumes with fixed finale and no repeated ending/unlock credit
+ok 189 - New campaign checkpoint resumes with fixed finale and no repeated ending/unlock credit
+  ---
+  duration_ms: 33.637361
+  type: 'test'
+  ...
+# Subtest: Secret gates and previously discovered later-boss practice stay locked until all main endings
+ok 190 - Secret gates and previously discovered later-boss practice stay locked until all main endings
+  ---
+  duration_ms: 8.303554
+  type: 'test'
+  ...
+# Subtest: Hop requires fifteen combat clears in one run, not a lifetime sum
+ok 191 - Hop requires fifteen combat clears in one run, not a lifetime sum
+  ---
+  duration_ms: 19.114179
+  type: 'test'
+  ...
+# Subtest: Fuse requires twelve personally collected recipes within one run; lifetime recipes alone do not unlock it
+ok 192 - Fuse requires twelve personally collected recipes within one run; lifetime recipes alone do not unlock it
+  ---
+  duration_ms: 14.343168
+  type: 'test'
+  ...
+# Subtest: Vex needs five flawless boss clears rather than a single early boss
+ok 193 - Vex needs five flawless boss clears rather than a single early boss
+  ---
+  duration_ms: 20.880326
+  type: 'test'
+  ...
+# Subtest: Co-op host fixes the shared campaign cap; both browsers persist Ending 1 even after a missed snapshot
+ok 194 - Co-op host fixes the shared campaign cap; both browsers persist Ending 1 even after a missed snapshot
+  ---
+  duration_ms: 132.686654
+  type: 'test'
+  ...
+# Subtest: Practice victory never earns an ending or unlocks a courier
+ok 195 - Practice victory never earns an ending or unlocks a courier
+  ---
+  duration_ms: 9.756947
+  type: 'test'
+  ...
+# Subtest: All eight adventurers have distinct shared portrait/sprite geometry and mastery accents
+ok 196 - All eight adventurers have distinct shared portrait/sprite geometry and mastery accents
+  ---
+  duration_ms: 4.977906
+  type: 'test'
+  ...
+# Subtest: Character menus contain names and traits without company or origin labels
+ok 197 - Character menus contain names and traits without company or origin labels
+  ---
+  duration_ms: 15.058331
+  type: 'test'
+  ...
+# Subtest: Four independent feedback settings persist and old settings load with safe defaults
+ok 198 - Four independent feedback settings persist and old settings load with safe defaults
+  ---
+  duration_ms: 9.471495
+  type: 'test'
+  ...
+# Subtest: Disabling damage numbers hides local rendering without withholding guest feedback
+ok 199 - Disabling damage numbers hides local rendering without withholding guest feedback
+  ---
+  duration_ms: 3.704637
+  type: 'test'
+  ...
+# Subtest: Impact flashes decay; baseline recoil is subtle and bosses resist
+ok 200 - Impact flashes decay; baseline recoil is subtle and bosses resist
+  ---
+  duration_ms: 10.066268
+  type: 'test'
+  ...
+# Subtest: Defeat tips distinguish contact, vents and marked lanes
+ok 201 - Defeat tips distinguish contact, vents and marked lanes
+  ---
+  duration_ms: 6.732004
+  type: 'test'
+  ...
+# Subtest: v0.16 ending-progression checkpoints remain compatible without resetting unlocks
+ok 202 - v0.16 ending-progression checkpoints remain compatible without resetting unlocks
+  ---
+  duration_ms: 6.497155
+  type: 'test'
+  ...
+# Subtest: Co-op feedback reaches a guest when the host hides damage numbers
+ok 203 - Co-op feedback reaches a guest when the host hides damage numbers
+  ---
+  duration_ms: 23.852218
+  type: 'test'
+  ...
+# Subtest: Shooting faces each direction, recoils briefly and preserves projectile origin and stats
+ok 204 - Shooting faces each direction, recoils briefly and preserves projectile origin and stats
+  ---
+  duration_ms: 7.529715
+  type: 'test'
+  ...
+# Subtest: Movement animates footsteps, aim overrides walking, and reduced motion retains direction
+ok 205 - Movement animates footsteps, aim overrides walking, and reduced motion retains direction
+  ---
+  duration_ms: 6.852177
+  type: 'test'
+  ...
+# Subtest: Every adventurer renders front, rear and both side firing poses including mastery
+ok 206 - Every adventurer renders front, rear and both side firing poses including mastery
+  ---
+  duration_ms: 18.429
+  type: 'test'
+  ...
+# Subtest: Guest firing pose is host-authored and synchronized separately from host facing
+ok 207 - Guest firing pose is host-authored and synchronized separately from host facing
+  ---
+  duration_ms: 23.419017
+  type: 'test'
+  ...
+# Subtest: Every recipe and supply has distinct non-letter artwork shared by SVG and canvas
+ok 208 - Every recipe and supply has distinct non-letter artwork shared by SVG and canvas
+  ---
+  duration_ms: 12.756659
+  type: 'test'
+  ...
+# Subtest: Eight base guns have distinct geometry and artwork generation never changes character stats
+ok 209 - Eight base guns have distinct geometry and artwork generation never changes character stats
+  ---
+  duration_ms: 12.012024
+  type: 'test'
+  ...
+# Subtest: Current build combines gun attachments and trading an item removes its attachment
+ok 210 - Current build combines gun attachments and trading an item removes its attachment
+  ---
+  duration_ms: 12.946672
+  type: 'test'
+  ...
+# Subtest: Health and movement-only pickups never falsely add offensive gun upgrades
+ok 211 - Health and movement-only pickups never falsely add offensive gun upgrades
+  ---
+  duration_ms: 8.840316
+  type: 'test'
+  ...
+# Subtest: Guest and host gun upgrades derive from their own synchronized loadouts
+ok 212 - Guest and host gun upgrades derive from their own synchronized loadouts
+  ---
+  duration_ms: 29.701368
+  type: 'test'
+  ...
+# Subtest: Inventory artwork and upgraded gun preview coexist with item descriptions
+ok 213 - Inventory artwork and upgraded gun preview coexist with item descriptions
+  ---
+  duration_ms: 7.845065
+  type: 'test'
+  ...
+# Subtest: All recent safe checkpoints retain the current build and its gun appearance
+ok 214 - All recent safe checkpoints retain the current build and its gun appearance
+  ---
+  duration_ms: 7.887303
+  type: 'test'
+  ...
+# Subtest: Pantry chance has an exact 25 percent boundary and successful pantries contain one recipe
+ok 215 - Pantry chance has an exact 25 percent boundary and successful pantries contain one recipe
+  ---
+  duration_ms: 6.539677
+  type: 'test'
+  ...
+# Subtest: Empty pantry rolls and coins persist across revisits and solo checkpoint reloads
+ok 216 - Empty pantry rolls and coins persist across revisits and solo checkpoint reloads
+  ---
+  duration_ms: 16.561923
+  type: 'test'
+  ...
+# Subtest: Collected recipes never stack, retire existing offers everywhere, and reset on a new run
+ok 217 - Collected recipes never stack, retire existing offers everywhere, and reset on a new run
+  ---
+  duration_ms: 21.831813
+  type: 'test'
+  ...
+# Subtest: Recipe retirement is shared with a downed co-op partner and synchronizes to the guest
+ok 218 - Recipe retirement is shared with a downed co-op partner and synchronizes to the guest
+  ---
+  duration_ms: 20.616773
+  type: 'test'
+  ...
+# Subtest: Trading a recipe never returns it to rewards, including after saving and restoring
+ok 219 - Trading a recipe never returns it to rewards, including after saving and restoring
+  ---
+  duration_ms: 16.215378
+  type: 'test'
+  ...
+# Subtest: Exhausted recipe pools do not crash bosses or refill pantries with duplicate items
+ok 220 - Exhausted recipe pools do not crash bosses or refill pantries with duplicate items
+  ---
+  duration_ms: 6.997615
+  type: 'test'
+  ...
+# Subtest: Old stacked checkpoints are rejected rather than silently preserving stack bonuses
+ok 221 - Old stacked checkpoints are rejected rather than silently preserving stack bonuses
+  ---
+  duration_ms: 7.809513
+  type: 'test'
+  ...
+# Subtest: Pickup feedback is private, includes artwork and gun detail, and expires
+ok 222 - Pickup feedback is private, includes artwork and gun detail, and expires
+  ---
+  duration_ms: 124.932808
+  type: 'test'
+  ...
+# Subtest: Delivered HTML starts without sibling scripts or ResizeObserver and wires every main menu action
+ok 223 - Delivered HTML starts without sibling scripts or ResizeObserver and wires every main menu action
+  ---
+  duration_ms: 48.287718
+  type: 'test'
+  ...
+# Subtest: Real HTTP/WebSocket integration (requires npm install)
+ok 224 - Real HTTP/WebSocket integration (requires npm install) # SKIP
+  ---
+  duration_ms: 2.65976
+  type: 'test'
+  ...
+1..224
+# tests 224
+# suites 0
+# pass 223
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 15925.56177

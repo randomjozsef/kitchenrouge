@@ -2,7 +2,7 @@
 
 A kitchen-themed dungeon crawler for solo players and two-player online co-op. Choose a courier, battle through dangerous kitchens, collect recipes that change your attacks, and defeat four campaign major bosses across 12 floors, with two additional optional endgame bosses.
 
-Current version: 0.13.3. This is a playable prototype; balancing and browser/device playtesting are still in progress.
+Current version: 0.18.1. This is a playable prototype; balancing and browser/device playtesting are still in progress.
 
 ## How to play
 
@@ -252,7 +252,6 @@ For local setup, Render deployment, and technical details, see [HOSTING.md](HOST
 
 ## About this project
 
-Kitchen Crawl Online uses original courier portraits and boss designs inspired by roguelike dungeon crawlers. It does not use The Binding of Isaac artwork, music, code, or characters. Delivery-brand-inspired outfits are unofficial; the game is not affiliated with Wolt, Deliveroo, or DoorDash. Brand references should be reviewed before public distribution.
 
 ## Private co-op inventories — v0.5.4
 
@@ -599,3 +598,159 @@ These are visual changes only. Decorative art is rendered beneath real terrain, 
 The v0.13.2 contract-board interaction and fix limiting terrain to **one ordinary combat room per floor** remain in place. This update does not introduce terrain patches in every room. Floors 9–12 continue the existing eight-biome rotation; this is not a change to the campaign length or biome order. Network protocol remains 11, with no new dependencies or assets to download.
 
 Validation: JavaScript syntax checks, self-contained HTML rebuild, and **153 automated tests: 152 passed, 0 failed, 1 dependency-based WebSocket integration test skipped**. New tests check unique deterministic geometry across all eight designs, balanced drawing state, bounded drawing calls, no mutation of combat/collision/terrain data, co-op rendering, and retained terrain frequency. Browser/mobile visual playtesting remains pending. Nothing was pushed or deployed automatically.
+
+
+## v0.14.0 — harder kitchens, twenty food enemies
+
+Twenty total enemy types (six returning, fourteen new), not twenty simultaneous enemies. Each battle mixes two specialists matching the current biome with randomized returning and roaming foes. Counts rise from six on floor 1 to the existing cap of ten. The eight-biome rotation remains unchanged.
+
+Biome specialists:
+* City Kitchen: Meatball Bruiser — locked-direction, visibly warned charges.
+* Sushi Station: Wasabi Maki — rotating four-way volleys.
+* Frozen Pantry: Frost Pop — aimed three-shot ice-style spreads.
+* Midnight Diner: Pancake Flanker — fast diagonal approach and aimed shots.
+* Spice Market: Curry Cauldron — warned ground bombardment.
+* Royal Food Court: Royal Macaron — ring volleys with a two-shot escape gap.
+* Boiler Works: Pressure Dumpling — three closely spaced aimed bursts, then recovery.
+* Neon Rooftops: Neon Noodle — weaving pursuit and aimed shots.
+
+New roaming food enemies: Taco Outrider (flanker), Popcorn Pouncer (warned charger), Jellybean Artillerist (ground bombardment), Ravioli Ranger (three-shot spread), Croissant Corsair (rotating volley), Pickle Duelist (burst fire). Roamers share tactical archetypes with specialists but have distinct food designs; they are not fourteen entirely unrelated AI systems. Returning doughnut, burger, pizza, pepper, pretzel and soup enemies remain available.
+
+Regular foes have higher base health, stronger champion frequency, faster chasing and attacks. Floor-1 base health rises from 5.4 to 6.65; bruisers have an additional 20% health. New charges lock their direction during a 0.7-second warning and collide with existing cover. Existing player damage, lives, invulnerability, recipe bonuses and save keys are unchanged.
+
+All eighteen bosses gain 30% health before rounding. Attack cooldowns drain 28% faster normally and 48% faster when enraged; movement and warning timers are NOT time-scaled. Below 30% health, bosses periodically add two locked warning lanes that leave the direct center angle open. Existing boss-specific attacks, optional routes, room-clear cleanup, projectile cap (420) and hazard cap (32) remain intact. Increased difficulty is intentional; human balance tuning is still outstanding.
+
+Snapshot protocol is now **12**. Both co-op players must update and refresh together, then start a new room. Enemy identities, charge direction and windup synchronize through the existing host-authoritative snapshots. No new dependencies or external assets. The user's edited HOSTING.md formatting is retained, with a new version note appended.
+
+Validation: **159 automated tests: 158 passed, zero failed, one dependency-based WebSocket test skipped**. Includes all twenty spawn identities across eight biomes, all fourteen new render paths, charge windup/locked aim, extended combat, boss cooldown and warning behavior, full/compact co-op snapshots and previous regression checks. Self-contained HTML rebuilt and JavaScript syntax checked. Real browser/mobile visual checks, live-network WebSocket testing and human difficulty playtesting remain pending. Nothing was pushed to GitHub or deployed to Render.
+
+
+## v0.15.0 — Know Your Enemy + solo save/resume
+
+Scope: the six approved Know Your Enemy features plus solo saving. No alternate starting weapons, recipe evolution, route-choice system, extra room-layout feature, co-op combo moves or endless mode were added.
+
+### Enemy field guide and practice kitchen
+
+Open **Enemy field guide & practice** from the main menu. Twenty regular food foes and eighteen bosses remain hidden until encountered in a real run. Entries show the foe's identity, attack/counter advice, regular enemies' home biome, and team defeat count. Discoveries and counts persist in this browser; co-op participants each record team defeats without repeated snapshot counting. Boss advice describes the general phase system rather than exhaustively documenting every existing attack. Pagination keeps both collections manageable.
+
+Each discovered foe unlocks its own **Practice** button. Choose difficulty floor 1–12 using the guide selector. Practice uses your selected unlocked courier with a fresh starting kit, an isolated arena and retry/leave controls. Practice is solo only. It changes NO unlock counters, completion marks, mastery, recipe collection, enemy discovery/defeat records or solo checkpoint. Your previous saved run remains available after leaving practice.
+
+### Enemy abilities and elites
+
+* **Neon Noodle:** alternating volleys lay clearly labeled, warned snare circles. Active snares slow movement by 30%, without direct damage; the slow expires after leaving. They do not immobilize players.
+* **Royal Macaron:** a pulsing, line-of-sight ally shield reduces nearby allies' incoming projectile/secondary damage by 55%. The Macaron does not shield itself; focus it or wait for the dark interval. Shields do not stack. Existing damage-over-time can continue while a shield is active.
+* **Popcorn Pouncer:** locks a direction during a 0.85-second windup, then visibly hops toward a marked landing zone. The landing warns before dealing damage. It does not deal contact damage while airborne and still respects obstacle collision.
+* **Pizza Dasher:** now locks its direction during a visible 0.6-second charge windup. Charger origins no longer drift sideways during the warning.
+* **Named elites:** from floor 2, a regular/contract encounter has an 18% chance to contain one named elite. Quickfire attacks faster; Sugar-armored has more health and moves slower; Overcooked leaves a warned defeat blast. Elites grant five bonus coins once. Ordinary battle elites reserve one rare-or-better recipe choice until room clear; contract elites keep the existing contract recipe reward rather than duplicating it. Room-clear cleanup still removes remaining hazards.
+
+### Boss phases and combat feedback
+
+All eighteen bosses have visible stage changes: phase 2 at half health, phase 3 at a quarter. Spiked phase outlines/labels change appearance without replacing each boss's original food silhouette. New phase attacks cycle after six seconds: flanking marked plates, forked warning lanes or a broken-wheel pattern, according to boss family. Existing individual boss moves remain in place. These are three phase-attack families, not eighteen wholly new boss movesets. Warning timers stay in real time; player invulnerability rules are unchanged.
+
+Enemy projectiles gain high-contrast borders. Charge direction/countdown labels, shield ranges, elite names, phase indicators and explicitly labeled non-damaging snares improve readability. Defeat results include the local courier's last damaging source; shields/invulnerability do not overwrite attribution. Normal co-op damage attribution travels in the existing host-authoritative player state.
+
+### Solo checkpoints
+
+One solo checkpoint saves automatically on entering a safe room, clearing combat, before leaving a safe room, and approximately every four active seconds while safe. **Pause → Save & quit solo** captures the current safe-room state immediately. **Continue solo** restores your courier, lives, recipes and effects, resources, map/loot/chests, clock, boss deck and optional routes. A recipe already collected remains taken after reload. Behavior is reattached from the trusted current recipe catalog rather than deserialized functions. Progression/mastery/defeat cursors are seeded on resume to avoid re-awarding checkpoint totals.
+
+**No mid-combat save:** reloading during a fight returns to the preceding safe-room checkpoint, losing progress since that checkpoint. Practice and co-op neither overwrite nor load it. A completed or defeated solo run clears its checkpoint (subject to browser storage availability). Starting a new solo run replaces it; the start button explicitly warns when a checkpoint exists. Existing permanent unlocks, marks, mastery, recipes, settings and skins remain compatible.
+
+Checkpoints are local to the same browser profile and site/origin, not a cloud save. Clearing site data removes them; another device, browser, domain, port or private session will not share them. Moving a standalone HTML file can also affect browser storage access. Schema/version mismatches and malformed saves are rejected safely; failed writes show a message instead of claiming success. Only v0.15.0 checkpoints are supported by this release; no earlier mid-run save format existed. Storage is not anti-cheat or tamper-proof. There is no co-op reconnect/save system.
+
+### Compatibility and validation
+
+Version **0.15.0**, snapshot protocol **13**. Refresh both co-op browsers and start a new room after deployment. No added dependencies, external assets, database or environment variables. User-edited hosting instructions retained; no GitHub push or Render deployment was performed.
+
+Validation: JavaScript syntax checks, self-contained HTML rebuild, archive integrity, and **182 automated tests: 181 passed, zero failed, one dependency-based live-WebSocket integration test skipped**. Includes reload/build/resource/map restoration, canonical loot rehydration, already-taken rewards, no duplicate cursor awards, all twelve floors, optional Last Call/Banquet routes, invalid saves/storage quota failure, co-op/solo isolation, practice isolation, twenty-type/18-boss rendering and combat regressions, snares, shields, elite payouts, phase telegraphs and damage attribution. Browser automation dependencies are not installed: real browser/mobile layout/rendering, live-network WebSocket testing and human difficulty playtesting remain pending.
+
+
+## v0.15.1 — The Midnight Shift interface refresh
+
+Presentation update only: midnight-kitchen main menu with grouped start/co-op actions, a separate between-shifts tools area, redesigned pause-menu frame, responsive resource cards, explicit local life meter and low/down labels, separate partner vitals in co-op, clear combat/doors-open indicator, refined map dock and boss bar, compact loadout summary, and an ability recharge meter with readiness text. All existing IDs and action handlers remain connected. Keyboard focus, reduced-motion preferences, touch controls, character selection and collection screens are retained.
+
+Gameplay, balance and snapshot protocol 13 are unchanged. Existing v0.15.0 solo checkpoints remain supported using their original save release/schema; new error reports and recap images identify v0.15.1. No dependencies or external assets added. Nothing pushed to GitHub or deployed to Render.
+
+Validation: self-contained HTML rebuild; JS syntax; unique HTML IDs; archive integrity; 186 automated tests (185 passed, 0 failed, 1 existing dependency-based test skipped). Added regression checks for low health/door states, host/guest local-versus-teammate vitals, ability readiness/recharge and save compatibility. Visual screenshot verification was attempted but the local renderer could not launch because Chromium is unavailable. Browser/mobile visual QA and human playtesting remain pending.
+
+
+## v0.16.0 — The First Ending
+
+Only the approved ending progression and harder courier unlocks are included. No mobile controls, Android build, combat-feedback overhaul, tutorial or export/import feature was added. The existing interface is retained apart from campaign/ending information.
+
+### Campaign and endings
+
+Fresh and migrated profiles start with a floor-3 finale: Boiler Heart awards Ending 1 and ends the expedition immediately. The next expedition goes through floor 6 and ends at Ash Warden (Ending 2), the next through floor 9 and The Silent Deep (Ending 3), and the next through floor 12 and The Unravelled (Ending 4). Earlier milestone bosses remain normal progression bosses in longer expeditions. Reaching the finale means a successful run, not an early defeat. Results show the ending number/name, a short text epilogue, the next campaign depth and new courier unlocks. There are no animated ending cinematics.
+
+The campaign tier and final floor are fixed when a run starts. Clearing an ending never extends that same run. Ordinary boss clears, old completion marks, defeat, menu exits and practice cannot advance the campaign. After all four main endings, full-length runs allow the existing timed Last Call and Banquet routes. Their existing access conditions remain; Last Call and Banquet clears are tracked as Endings 5 and 6. Last Call retains its optional continuation/rift behavior; Banquet remains a final route. Earlier discovered secret/future bosses cannot be practiced until their campaign gate is unlocked.
+
+Co-op uses the HOST's campaign tier for the shared run. Both participants receive host-authored ending credit, stored separately in their own browsers; repeated/missed snapshots do not duplicate awards. A guest joining a more advanced host can earn that later ending, but their own solo campaign depth still requires all preceding main endings. Ending-based character challenges credit the ending actually earned in the shared run. All four main endings must be present before secret routes become available to a solo/host profile.
+
+### Harder courier challenges
+
+* Rook: always available.
+* Frost: earn Ending 1.
+* Hop: clear 15 combat rooms in one expedition (not accumulated across runs).
+* Ember: earn Ending 2.
+* Bastion: earn Ending 3.
+* Vex: defeat 5 bosses flawlessly across runs; damage to either courier invalidates that room.
+* Fuse: personally collect 12 recipes in one expedition (not lifetime accumulation).
+* Sage: earn Ending 4.
+
+### Intentional migration / compatibility change
+
+As requested, earned characters are re-locked under the new rules, with Rook available. New unlock counters and endings start fresh in `kitchen-crawl-unlocks-v2`; old v1 unlock data is left untouched, but is not imported or used to satisfy challenges. Existing completion marks, collections, bestiary, mastery, skins and settings are retained; they do not grant new endings automatically. Selected locked characters fall back to Rook on load.
+
+Old mid-run checkpoints cannot resume: they could contain locked couriers or previously unrestricted floors. Starting a new run replaces the old checkpoint. New checkpoints use schema 2 / release 0.16.0, preserve the campaign tier at run start and reject an inaccessible tier, locked courier or floor beyond the saved finale. Browser-local saving and storage failure limitations are unchanged. This is not an anti-cheat system.
+
+Version 0.16.0, snapshot protocol 14. Both co-op browsers must refresh and create a new room. No new dependencies, assets, database or environment variables. No GitHub push or Render deployment was performed. A source backup exists locally from before this change; old downloaded release files were not modified.
+
+Validation: full self-contained rebuild, JavaScript syntax, HTML ID uniqueness, ZIP integrity; 197 automated tests (196 pass, 0 fail, 1 pre-existing dependency-based live-WebSocket test skipped). New tests cover all four successive campaigns, first-ending results, persistence/replay safety, defeat, safe checkpoints and invalid legacy saves, old-unlock re-locking, late-boss practice locks, secret gate locks, single-run versus cumulative challenges, guest/host credits with missed snapshots, and practice isolation. Browser/mobile visual testing and human balance playtesting remain pending.
+
+## v0.17.0 — Every Hit Counts
+
+Eight dark-cartoon adventurers now have expressive faces, bold outlines and individual silhouettes: Rook's split scarf, Frost's layered hood, Hop's feathered travel gear, Ember's flame-like hair and shoulder wrap, Bastion's shield and plate armor, Vex's hood and mask, Fuse's goggles and timer, and Sage's staff and field kit. Portraits, roster icons and live sprites share the same locally generated vector geometry. Mastery adds a crown and gold detail without changing stats. Names, abilities, unlock requirements, ending progression and all existing discoveries remain unchanged. Company names, origin labels and brand references have been removed from the game interface, source character metadata and current branding notes.
+
+Combat changes: brief enemy hit highlights, critical-hit number emphasis, two-unit ordinary-enemy recoil (bosses resist; existing stronger knockback remains), thicker danger outlines, and defeat-specific dodge advice. Existing attack silhouettes, projectile shapes and collision rules are retained. Critical hits, shields, phase transitions and rare pickups have different synthesized sound cues. A bounded host event buffer forwards new impact cues to the guest without replaying old snapshot events. No external audio assets or downloads.
+
+Settings independently control screen shake, flashes, numbers and combat sound effects. Reduced motion also suppresses shake, hit flashes and invulnerability blinking. Disabling numbers affects only that browser's drawing, not the other co-op player's feedback. Music and effects can be enabled separately, and volume applies to both. Preferences persist in the existing settings record with defaults for older profiles.
+
+v0.16.0 safe solo checkpoints are accepted, and new checkpoints carry release 0.17.0. Pre-0.16 checkpoints remain incompatible. No progression reset. Snapshot protocol remains 14 with optional sound metadata; refresh both co-op clients to receive all new features. No dependency or environment changes. No deployment was performed.
+
+Validation: syntax checks, standalone HTML rebuild/startup with real element IDs, unique HTML IDs, full regression/feature suite (205 tests: 204 pass, 1 dependency-based live-WebSocket test skipped), ZIP integrity and an inspected raster preview of the shared character geometry. Browser canvas appearance, audio playback and human feel/balance testing remain unverified in a real browser; automated rendering uses a simulated canvas. The art review is generated from the same shape data, not a browser screenshot.
+
+
+## v0.17.1 — Directional character animation
+
+All eight adventurers now face up, down, left or right. Walking advances alternating footsteps based on actual distance traveled, with a slight body bob. Firing overrides movement facing briefly so players can strafe while aiming. Characters raise a compact kitchen launcher, recoil briefly and show a small muzzle cue aligned with their primary firing direction. Rear views hide facial details; left/right views compress and shift the face. Standing still stops the walking cycle. Downed characters do not walk or fire. Portraits retain their static selection pose.
+
+Pose fields ride with each courier in existing host-authored snapshots; combat authority, projectile origins, damage, abilities and collisions are unchanged. Reduced-motion mode suppresses gait motion and recoil while retaining directional aim. The flashes setting disables the muzzle cue. Game-clock timing freezes animations while paused. Mastery detailing remains. Safe checkpoints from 0.16.0 and 0.17.0 remain compatible; no progression reset or new dependencies.
+
+Validation: 209 tests, 208 passed, 1 dependency-based live-WebSocket test skipped. New tests cover four-way aim, recoil expiry, movement-facing priority, reduced motion, all eight directional/mastery render paths and guest firing synchronization. A raster review of directional body geometry was inspected; this is not a browser screenshot and does not validate real-time animation or launcher layering. Real-browser playtesting remains pending. No external deployment performed.
+
+
+## v0.18.0 — Build Your Look
+
+Visual-only update to the existing item system. Every one of the 53 recipes, plus keys and meals, now has a dedicated vector illustration rather than a letter/glyph tile. One shared geometry source renders floor and shop pickups, inventory rows, discovered recipe-book entries, curse/trade selection previews, result tiles and downloaded recap images. Unknown discoveries remain hidden. Item names, rarity labels, prices and effect descriptions remain readable text; color is not the sole identifier. Native select controls retain their accessible labels with adjacent art previews that update on selection.
+
+Eight character-specific guns retain the current aiming animation: Rook's compact raised receiver, Frost's angular ice housing, Hop's light stock and fin, Ember's flame-ridged casing, Bastion's plated block, Vex's faceted hooded receiver, Fuse's round chamber, and Sage's curved stock and orb. Guns appear while aiming/firing, with an enlarged current-build preview in inventory. No new weapons, slots, drops or unlock system.
+
+Current equipped effects add compatible details: damage reinforcement, spread barrels, rapid-fire fins, piercing blade, heat port, cold crystal, electrical coils, explosive chamber, poison canister, homing sight, prism core, bounce collar and caramel reservoir. Additional details cover large, range, velocity, rear/diagonal shots, splitting, bleeding, critical hits, execution, thermal damage, returning shots, seasoning and combo volleys. Intrinsic Frost cold shots and Fuse blast volleys have matching visual cues. Attachment rendering is bounded and cosmetic: extra decorations do not alter projectile count, muzzle spawn, damage, range or collision. The base silhouette/palette remains underneath combined upgrades. Health/movement/support pickups do not falsely grant offensive attachments. Trading away an effect removes its visual decoration from the current build; collected-history records still show traded items in results.
+
+Host and guest build ownership stays separate. Gun appearance is derived from synchronized equipment, not newly trusted client input. Existing settings, character abilities, progression and item behavior are unchanged. Safe checkpoints from 0.16.0, 0.17.0 and 0.17.1 remain accepted; no progression reset. Snapshot protocol remains 14; refresh both clients to see matching artwork. No new dependencies or remote assets. No deployment performed.
+
+Validation: full standalone rebuild, syntax and real-ID HTML startup checks, complete regression suite plus artwork uniqueness/coverage, distinct base guns, stat immutability, stacked attachments, removal after item undo, co-op loadout isolation, inventory SVG/preview integration, and compatible save validation. Raster contact sheet of all item art and base/upgraded guns inspected. Canvas timing, readability on actual mobile devices and real-browser rendering remain pending; automated drawing uses a mock canvas and the artwork review is not a browser screenshot.
+
+Final v0.18.0 test result: 216 tests, 215 passed, 0 failed, 1 existing dependency-based live-WebSocket test skipped. Release ZIP integrity and unique HTML IDs verified.
+
+
+## v0.18.1 — Unique recipes and rare pantry rewards
+
+- Hidden pantries remain behind cracked walls. Each new pantry rolls once at floor generation: 25% chance of one centered recipe, otherwise no recipe. The result is saved and synchronized; revisiting or reloading cannot reroll it. Its existing six coins remain. If all eligible recipes are exhausted, no duplicate is substituted. Normal treasure rooms and contract choices are unchanged.
+- Every recipe is collectible only once across the entire shared run. No duplicate stacks, including ordinary stat recipes, blessings and curses. Ownership remains personal; the pool exclusion applies to both players, including a downed partner. History persists across floors, trades and checkpoints. Starting a new run resets the pool.
+- Previously generated duplicates disappear from all room pedestals and market lists. Shops, boss blessings/deals, premium rewards and food-truck trades exclude collected recipes. Repeat requests cannot charge or award a duplicate. Keys, coins and healing remain repeatable.
+- Four-and-a-half-second pickup feedback shows the local player's item artwork, effect and associated gun detail. Gun cooling fins/coils and the blast chamber are less crowded; a courier-colored receiver strip keeps the base identity visible.
+- Fixed a boss-reward crash when no recipes remain; bosses can still finish and open their exit. Updated tests that previously expected stacking or duplicate co-op ownership to assert the new rules.
+
+Compatibility: existing unlocks, discovery book, mastery and settings are retained. Non-stacked solo checkpoints from 0.16–0.18.0 remain accepted. Checkpoints whose build contains stacked recipes are rejected with the existing incompatible-save notice; start a new run, without resetting progression. Previously opened legacy pantries keep at most one uncollected recipe; unopened legacy pantries roll on first entry. New-run pantry rolls are fixed at generation. Co-op snapshot protocol is now **15**: update the entire project and refresh both clients; do not mix with older full-game or mobile-alpha clients. Mobile alpha files are not modified. No deployment performed.
+
+Validation: 224 automated tests, 223 passed, 0 failed, 1 skipped (live WebSocket dependency unavailable). Includes 25% boundary checks, saved empty-pantry outcomes, no-repeat shared pools, exhausted pools, trade-and-reload history, private pickup feedback and expiry. Browser/device visual QA is not performed in this release.
