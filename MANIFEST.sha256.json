@@ -1,0 +1,22 @@
+{
+  ".gitignore": "0e16dd934cfcf1fbf7aa6a93de188cac61fec2d75416fbb0b842f3d82bc2cb98",
+  "HOSTING.md": "3992eda7a47629e30296b60ba190c4baef19fc291f2f3a0cb05a38c252961bd7",
+  "HUD-RELEASE.md": "1e316fbd0e409fcbafa8fcf4950cea31d93f95c55f45ef0ca470396efbb1fd82",
+  "README-browser-base.md": "3957026a4cd8e6a7fdccfbbbf6367e9d512906cc4cfc87014f11c16eb96ab210",
+  "README.md": "71c60c165da102d1f2b798d00dc2b2b3bf66083f1f1b2445afef99f4f0a1f5f0",
+  "TEST-RESULTS.txt": "9777dd9e6c1e7347b33736fab3179233f56ed3065da8bdb2350a32acc7b71fde",
+  "VALIDATION.txt": "cd4576e5934e41813d3a9c909de2890dc55e067770548445219a1dc6854a7db8",
+  "build.cjs": "48784fb20dabdea0c46510b7d26d3d60234d45110e9621743332222e0674ef6b",
+  "lobby.cjs": "53c18442a26c369fc8dfd4bbe754f528ecb452199a12d8241e940ee52c13cce9",
+  "package.json": "af6d57c076b7e8820c141d42984c8e6041d27ec33e3bfbd6b714f07ed85ef858",
+  "prior-source-sha256.json": "e5157c5fd64ff71562b0a9c81d421ade2d6e37b62413490ab7aae49a080182c5",
+  "public/coop.js": "5668a11d42d7a75fe419f949f99fa71b6aa4e12f825398cce5d527f3ada34bc8",
+  "public/game.js": "edd40a8e989e904f71a4b045ebb03ba14cad2351951de7edbc3931b3ea4740c8",
+  "public/index.html": "9a69e568de2b5e3ac8624c0253fe52871bce94f731c76f8a1a0c9190960aaa6e",
+  "render.yaml": "86727b07e0f8965549142dc7aadff93cd94aba9b51cf4c483b5b1f742d199b6d",
+  "server.cjs": "6a8066b64cd4633147a844bc84ff63f33bdf2475e981652901c5713ab7760f49",
+  "test/coop.test.cjs": "991abc4c47b61d7467f9a410545be7d314f51ba217a278de03ac0e41558cca37",
+  "test/page.test.cjs": "116e4196690d741efdadc831a893136d91ddb3fe09c5d9c49e8bf920c1057fae",
+  "test/transport.test.cjs": "d9b9bb0e83c7c578605c16dabefc5c66f1feb4ede767bdc6e01c99397ed27794",
+  "test/visual/run.html": "ff6daa285bafc0d20f3e7bca2cbf4feea762888b06c49794bfb100ee6a1bee0d"
+}
